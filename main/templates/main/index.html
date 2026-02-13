@@ -1,18 +1,20 @@
-<!DOCTYPE html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8">
-    <meta mane="viewpoint" content="width=device-width, initial-scale=1.0">
-    <title>home</title>
-  </head>
+{% extends "main/base.html" %}
 
-  <body>
-    <h1>{{title}}</h1>
-    <p>{{context}}</p>
-    <p>{{list.0}}</p>
-    <p>{{dict.value}}</p>
-    {%if dict.value%}
-    <p>{{bool}}</p>
-    {%endif%}
-  </body>
-</html>
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static "deps/css/my_footer_css.css" %}">
+{% endblock css %}
+
+
+{% block content %}
+<h1 class="mt-5 pt-5"><strong>{{ content }}</strong></h1>
+{% endblock content %}
+
+{% block footer %}
+<footer class="py-4 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">{{footer}}</p>
+        </div>
+    </footer>
+{% endblock footer %}

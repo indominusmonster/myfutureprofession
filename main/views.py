@@ -3,11 +3,9 @@ from django.http import HttpResponse
 # Create your views here.
 def index(request) -> HttpResponse:
     context = {
-        'title': 'Home',
-        'context': 'начнем с домашней страницы',
-        'list': ['first','second'],
-        'dict': {'value': 2},
-        'bool': True
+        'title': 'Home-Главная',
+        'content': 'Магазин мебели HOME',
+        'footer': 'Copyright &copy; Home Python Hub Studio 2023'
     }
     return render(request,'main/index.html',context)
 
