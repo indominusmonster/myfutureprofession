@@ -4,10 +4,14 @@ from django.http import HttpResponse
 def index(request) -> HttpResponse:
     context = {
         'title': 'Home-Главная',
-        'content': 'Магазин мебели HOME',
-        'footer': 'Copyright &copy; Home Python Hub Studio 2023'
+        'content': 'Магазин мебели HOME'
     }
     return render(request,'main/index.html',context)
 
 def about(request) -> HttpResponse:
-    return HttpResponse('page about')
+    context = {
+        'title': 'Home-О нас',
+        'content': 'О нас',
+        'text_on_page': 'у нас столы с автосбором, не запутаетесь в инструкции) и стулья из неломающейся древесины'
+    }
+    return render(request,'main/about.html',context)
