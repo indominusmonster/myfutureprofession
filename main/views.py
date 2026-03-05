@@ -5,11 +5,10 @@ from supplies.models import Categories
 
 # Create your views here.
 def index(request) -> HttpResponse:
-    categories=Categories.objects.all()
+    
     context = {
         'title': 'Home-Главная',
         'content': 'Магазин мебели HOME',
-        'categories': categories
     }
     return render(request,'main/index.html',context)
 
