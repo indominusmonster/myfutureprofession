@@ -5,5 +5,5 @@ app_name='catalog'
 
 urlpatterns = [
     path('',views.catalog,name='index'),
-    path('supplie/',views.supplie,name='supplie')
+    path('supplie/<slug:supplie_slug>',views.supplie,name='supplie')  
 ]

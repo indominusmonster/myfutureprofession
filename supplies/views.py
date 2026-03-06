@@ -9,5 +9,9 @@ def catalog(request):
     }
     return render(request,'supplies/catalog.html',context)
 
-def supplie(request):
-    return render(request,'supplies/product.html')
+def supplie(request,supplie_slug):
+    product = Products.objects.get(slug=supplie_slug)
+    context ={
+        'product': product
+    }
+    return render(request,'supplies/product.html',context=context)
