@@ -2,7 +2,9 @@ from django.core.paginator import Paginator
 from django.shortcuts import get_list_or_404, render
 from supplies.models import Products
 # Create your views here.
-def catalog(request,category_slug,page=1):
+def catalog(request,category_slug):
+
+    page = request.GET.get('page',1)
     if category_slug=='vse-tovary':
         products=Products.objects.all()        
     else:

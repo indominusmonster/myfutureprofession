@@ -82,20 +82,20 @@
                             <div class="custom-shadow d-flex">
                                 <li class="page-item {% if not products.has_previous %}disabled{% endif %}">
                                   <a class="page-link" href="{% if products.has_previous %}
-                                  {% url "catalog:index" slug_url products.previous_page_number %}
+                                  ?page={{products.previous_page_number}}
                                   {% endif %}
                                   ">Назад</a>
                                 </li>
                                 {% for page in products.paginator.page_range %}
                                 {% if products.number >= page|add:-2 and products.number <= page|add:2%}
                                     <li class="page-item {% if products.number == page %} active {% endif %}">                                   
-                                        <a class="page-link" href="{% url "catalog:index" slug_url page %}">{{page}}</a>
+                                        <a class="page-link" href="?page={{page}}">{{page}}</a>
                                     </li>
                                 {% endif %}
                                 {% endfor %}
                                 <li class="page-item {% if not products.has_next %}disabled{% endif %}">
                                   <a class="page-link" href="{% if products.has_next %}
-                                  {% url "catalog:index" slug_url products.next_page_number %}
+                                  ?page={{products.next_page_number}} 
                                   {% endif %}">Следующий</a>
                                 </li>
                             </div>
