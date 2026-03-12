@@ -25,8 +25,8 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include("main.urls", namespace='main')),
-    path('catalog/',include("supplies.urls", namespace='catalog'))
-
+    path('catalog/',include("supplies.urls", namespace='catalog')),
+    path('user/',include('users.urls',namespace='user'))
 ]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 if settings.DEBUG:

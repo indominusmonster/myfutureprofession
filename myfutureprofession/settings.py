@@ -45,7 +45,8 @@ INSTALLED_APPS = [
     "debug_toolbar",
 
     'main',
-    'supplies'
+    'supplies',
+    'users'
 ]
 
 MIDDLEWARE = [
@@ -65,7 +66,7 @@ ROOT_URLCONF = 'myfutureprofession.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR/'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
