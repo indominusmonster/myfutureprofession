@@ -46,7 +46,8 @@ INSTALLED_APPS = [
 
     'main',
     'supplies',
-    'users'
+    'users',
+    'carts'
 ]
 
 MIDDLEWARE = [
