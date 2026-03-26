@@ -10,7 +10,6 @@ from supplies.models import Products
 def cart_add(request):
 
     product_id=request.POST.get("product_id")
-    print(product_id)
     product = Products.objects.get(id=product_id)
 
     if request.user.is_authenticated:
@@ -40,6 +39,19 @@ def cart_change(request, product_slug):
     ...
 
 def cart_remove(request):
-    cart = request.POST.get("cart_id")
+    cart_id=request.POST.get("cart_id")
+    cart=Cart.objects.get(id=cart_id)
+    supplies_amount=cart.quantity
     cart.delete()
-    return redirect(request.META['HTTP_REFERER'])
+
+    user_cart = get_user_carts(request)
+
+    carts_items_html = render_to_string(
+        "carts/includes/included_cart.html",{"carts": user_cart},request=request
+    )   
+    response_data = {
+        "message": "Товар удален",
+        "cart_items_html": carts_items_html,
+        "quantity_deleted": supplies_amount 
+    }     
+    return JsonResponse(response_data)
