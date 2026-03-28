@@ -1,5 +1,6 @@
 from statistics import quantiles
 from django.db import models
+from django.urls import reverse
 
 # Create your models here.
 class Categories(models.Model):
@@ -36,5 +37,9 @@ class Products(models.Model):
 
     def display_id(self):
         return f"{self.id:05}"
+
+    def get_absolute_url(self):
+        return reverse("catalog:supplie", kwargs={"supplie_slug": self.slug})
+    
     def discount_price(self):
         return round(self.price*(100-self.discount)/100,2)
