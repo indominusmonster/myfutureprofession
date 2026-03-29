@@ -1,3 +1,5 @@
+import re
+
 from django import forms
 
 class CreateOrderForm(forms.Form):
@@ -11,7 +13,15 @@ class CreateOrderForm(forms.Form):
     payment_on_get=forms.ChoiceField(
         choices=[('0',False),('1',True)],
     )
-    
+    def clean_phone_number(self):
+        data=self.cleaned_data['phone_number']
+        if not data.isdigit():
+            raise forms.ValidationError('Номер телефона должен состоять из цифр')
+        pattern = re.compile(r'^\d{11}$')
+        if not pattern.match(data):
+            raise forms.ValidationError('неверный формта номера')
+
+        return data
     # first_name=forms.CharField(
     #     widget=forms.TextInput(
     #         attrs={
@@ -58,3 +68,4 @@ class CreateOrderForm(forms.Form):
     #     choises=[('0',False),('1',True)],
     #     initial='card'
     # )
+
