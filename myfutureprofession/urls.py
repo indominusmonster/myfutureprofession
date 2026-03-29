@@ -27,7 +27,8 @@ urlpatterns = [
     path('',include("main.urls", namespace='main')),
     path('catalog/',include("supplies.urls", namespace='catalog')),
     path('user/',include('users.urls',namespace='user')),
-    path('cart/',include('carts.urls',namespace='carts'))
+    path('cart/',include('carts.urls',namespace='carts')),
+    path('orders/',include('orders.urls',namespace='orders'))
 ]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 if settings.DEBUG:
