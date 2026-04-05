@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
-from django.conf.global_settings import AUTH_USER_MODEL, MEDIA_ROOT, MEDIA_URL
+from django.conf.global_settings import AUTH_USER_MODEL, LOGIN_REDIRECT_URL, MEDIA_ROOT, MEDIA_URL
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -150,3 +150,4 @@ INTERNAL_IPS = [
 
 ]
 LOGIN_URL='/user/login/'
+LOGIN_REDIRECT_URL='/'

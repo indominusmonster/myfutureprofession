@@ -17,9 +17,9 @@ class CreateOrderForm(forms.Form):
         data=self.cleaned_data['phone_number']
         if not data.isdigit():
             raise forms.ValidationError('Номер телефона должен состоять из цифр')
-        pattern = re.compile(r'^\d{11}$')
+        pattern = re.compile(r'^\d{10}$')
         if not pattern.match(data):
-            raise forms.ValidationError('неверный формта номера')
+            raise forms.ValidationError('неверный формат номера')
 
         return data
     # first_name=forms.CharField(
