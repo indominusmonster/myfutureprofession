@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 from django.conf.global_settings import AUTH_USER_MODEL, LOGIN_REDIRECT_URL, MEDIA_ROOT, MEDIA_URL
@@ -151,3 +152,9 @@ INTERNAL_IPS = [
 ]
 LOGIN_URL='/user/login/'
 LOGIN_REDIRECT_URL='/'
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": os.path.join(BASE_DIR,"cache"),
+    }
+}

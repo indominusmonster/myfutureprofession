@@ -1,3 +1,5 @@
+from django.core.cache import cache
+
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.contrib import auth, messages
@@ -9,6 +11,7 @@ from django.urls import reverse, reverse_lazy
 from django.views.generic import CreateView, TemplateView, UpdateView
 
 from carts.models import Cart
+from common.mixins import CacheMixin
 from orders.models import Order, OrderItem
 from users.forms import ProfileForm, UserLoginForm, UserRegistrationForm
 
@@ -129,7 +132,7 @@ def logout(request):
     messages.success(request, f"вы вышли из аккаунта")
     return redirect(reverse('main:index'))
 
-class UserProfileView(LoginRequiredMixin, UpdateView):
+class UserProfileView(LoginRequiredMixin,CacheMixin, UpdateView):
     template_name= 'users/profile.html'
     form_class=ProfileForm
     success_url = reverse_lazy('users:profile')
@@ -147,12 +150,14 @@ class UserProfileView(LoginRequiredMixin, UpdateView):
     def get_context_data(self, **kwargs):
         context= super().get_context_data(**kwargs)
         context['title']='Home - Профиль'
-        context['orders']=Order.objects.filter(user=self.request.user).prefetch_related(
-            Prefetch(
-                 'orderitem_set',
-                 queryset=OrderItem.objects.select_related('product')
-                 )
-         ).order_by('-id')
+        orders=Order.objects.filter(user=self.request.user).prefetch_related(
+                Prefetch(
+                    'orderitem_set',
+                    queryset=OrderItem.objects.select_related('product')
+                    )
+            ).order_by('-id')
+
+        context['orders']=self.set_get_cache(orders,f'cache_order_user_{self.request.user.id}',60*2)
         return context
 # @login_required
 # def profile(request):
